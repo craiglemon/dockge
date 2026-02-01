@@ -11,10 +11,15 @@
       ]
     }
   },
-  "postCreateCommand": "npm install",
   "remoteUser": "node",
-  
   "mounts": [
-    "source=node_modules,target=/workspace/node_modules,type=volume"
-  ]
+    "source=node_modules,target=/workspaces/dockge/node_modules,type=volume"
+  ],
+  "postCreateCommand": "npm install",
+  
+  // Forward container ports to localhost on the host
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": { "label": "Web UI", "onAutoForward": "openBrowser" }
+  }
 }
